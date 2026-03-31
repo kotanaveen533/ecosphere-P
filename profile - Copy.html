@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recycler Profile</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI, sans-serif;
+    background:#f4f7fa;
+}
+
+/* HEADER */
+.header{
+position:fixed;
+top:0;
+width:100%;
+height:80px;
+background:#12ba11;
+z-index:1000;
+}
+
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+height:100%;
+max-width:1200px;
+margin:auto;
+padding:0 20px;
+}
+
+.logo h1{color:white;}
+.logo i{color:#ffd700;}
+.profile-mini i{font-size:26px;color:#fff;}
+
+/* DASHBOARD */
+.dashboard{
+margin-top:80px;
+display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:220px;
+background:#1e293b;
+color:white;
+padding-top:20px;
+min-height:calc(100vh - 80px);
+}
+
+.admin-logo{
+display:flex;
+align-items:center;
+gap:10px;
+padding:20px;
+font-size:20px;
+font-weight:bold;
+color:#ffd700;
+border-bottom:1px solid #334155;
+}
+
+.sidebar a{
+display:block;
+padding:12px 20px;
+color:white;
+text-decoration:none;
+transition:0.3s;
+}
+
+.sidebar a i{margin-right:10px;}
+
+.sidebar a:hover,
+.sidebar a.active{
+background:#334155;
+padding-left:25px;
+}
+
+/* MAIN */
+.main{
+flex:1;
+padding:20px;
+}
+
+/* PROFILE HEADER */
+.profile-header{
+display:flex;
+align-items:center;
+gap:12px;
+background:white;
+padding:15px;
+border-radius:8px;
+margin-bottom:20px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.profile-icon{
+font-size:28px;
+color:#12ba11;
+}
+
+/* PROFILE CARD */
+.profile-card{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+max-width:800px;
+margin:auto;
+}
+
+.profile-card h3{
+margin-bottom:15px;
+}
+
+.profile-row{
+display:flex;
+margin-bottom:15px;
+align-items:center;
+}
+
+.profile-row label{
+flex:1;
+font-weight:600;
+}
+
+.profile-row input{
+flex:2;
+padding:8px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.profile-row label i{
+margin-right:8px;
+color:#12ba11;
+}
+
+/* BANK SECTION */
+.bank-section{
+margin-top:30px;
+padding-top:20px;
+border-top:2px solid #eee;
+}
+
+/* BUTTONS */
+.button-group{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:20px;
+}
+
+button{
+padding:10px 20px;
+background:#12ba11;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#0e8b0e;
+}
+
+/* FOOTER */
+.footer-bottom{
+text-align:center;
+padding:15px;
+background:#1a1a1a;
+color:#aaa;
+/* margin-top:20px; */
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.sidebar{width:180px;}
+}
+
+@media(max-width:600px){
+.sidebar{display:none;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+<nav class="nav">
+<div class="logo">
+<h1><i class="fas fa-leaf"></i> EcoSphere</h1>
+</div>
+
+<div class="profile-mini">
+<a href="./profile.html"><i class="fas fa-user-circle"></i></a>
+</div>
+</nav>
+</header>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="admin-logo">
+<i class="fas fa-recycle"></i>
+<span>Recycler Panel</span>
+</div>
+
+<a href="./recycler.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+<a href="./orders.html"><i class="fas fa-shopping-cart"></i> Orders</a>
+<a href="./payments.html"><i class="fas fa-wallet"></i> Payments</a>
+<!-- <a href="./profile.html"><i class="fas fa-user"></i> Profile</a> -->
+<a href="./home.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+<!--  PROFILE HEADER WITH LOGO -->
+<div class="profile-header">
+<i class="fas fa-id-card profile-icon"></i>
+<h2>Recycler Profile</h2>
+</div>
+
+<!-- PROFILE CARD -->
+<div class="profile-card">
+
+<h3><i class="fas fa-user"></i> Recycler Information</h3>
+
+<div class="profile-row">
+<label><i class="fas fa-user"></i> Full Name:</label>
+<input type="text" id="name">
+</div>
+
+<div class="profile-row">
+<label><i class="fas fa-envelope"></i> Email:</label>
+<input type="email" id="email">
+</div>
+
+<div class="profile-row">
+<label><i class="fas fa-phone"></i> Phone:</label>
+<input type="text" id="phone">
+</div>
+
+<div class="profile-row">
+<label><i class="fas fa-map-marker-alt"></i> Address:</label>
+<input type="text" id="address">
+</div>
+
+<div class="profile-row">
+<label><i class="fas fa-building"></i> Company:</label>
+<input type="text" id="company" value="Eco Recycler Pvt Ltd">
+</div>
+
+<div class="profile-row">
+<label><i class="fas fa-briefcase"></i> Experience:</label>
+<input type="text" id="experience" value="5 years">
+</div>
+
+<!-- BANK -->
+<div class="bank-section">
+<h3><i class="fas fa-university"></i> Bank Details</h3>
+
+<div class="profile-row">
+<label><i class="fas fa-user-circle"></i> Account Holder:</label>
+<input type="text" id="accName">
+</div>
+
+<div class="profile-row">
+<label><i class="fas fa-credit-card"></i> Account Number:</label>
+<input type="text" id="accNumber">
+</div>
+
+<div class="profile-row">
+<label><i class="fas fa-code"></i> IFSC:</label>
+<input type="text" id="ifsc">
+</div>
+
+<div class="profile-row">
+<label><i class="fas fa-university"></i> Bank Name:</label>
+<input type="text" id="bank">
+</div>
+</div>
+
+<div class="button-group">
+<button onclick="updateData()">Update Profile</button>
+<button onclick="saveData()">Save All Details</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-bottom">
+<p>© 2026 EcoSphere. All rights reserved.</p>
+</footer>
+
+<script>
+
+function saveData(){
+const data={
+name:document.getElementById("name").value,
+email:document.getElementById("email").value,
+phone:document.getElementById("phone").value,
+address:document.getElementById("address").value,
+company:document.getElementById("company").value,
+experience:document.getElementById("experience").value,
+accName:document.getElementById("accName").value,
+accNumber:document.getElementById("accNumber").value,
+ifsc:document.getElementById("ifsc").value,
+bank:document.getElementById("bank").value
+};
+
+localStorage.setItem("userProfile",JSON.stringify(data));
+alert("Saved Successfully!");
+}
+
+function updateData(){
+alert("Profile Updated Successfully!");
+}
+
+window.onload=function(){
+const data=JSON.parse(localStorage.getItem("userProfile"));
+if(data){
+document.getElementById("name").value=data.name||"";
+document.getElementById("email").value=data.email||"";
+document.getElementById("phone").value=data.phone||"";
+document.getElementById("address").value=data.address||"";
+document.getElementById("company").value=data.company||"";
+document.getElementById("experience").value=data.experience||"";
+document.getElementById("accName").value=data.accName||"";
+document.getElementById("accNumber").value=data.accNumber||"";
+document.getElementById("ifsc").value=data.ifsc||"";
+document.getElementById("bank").value=data.bank||"";
+}
+}
+
+</script>
+
+</body>
+</html>
